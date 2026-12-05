@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场记 · 直播录制台</title><link rel="icon" href="/mark.png"><link rel="stylesheet" href="/style.css"><script src="/desk.js" defer></script></head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v2H3m0 0v9a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1l2-9H3Z"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5m-3-12v8m-4-4h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 15v-3m6 3V5m6 10V9"/></symbol>
+<symbol id="i-source" viewBox="0 0 24 24"><path d="M8 16 5 19a4 4 0 0 1-5-5l5-5a4 4 0 0 1 6 0m2-1 3-3a4 4 0 0 1 6 5l-5 5a4 4 0 0 1-6 0M8 15l7-7" transform="translate(1 0) scale(.95)"/></symbol>
+</defs></svg>
+<header><div class="brand"><img src="/mark.png" alt=""><b>场记</b></div><nav aria-label="工作区"><button id="deskTab" class="nav active">录制台</button><button id="historyTab" class="nav">录制记录</button></nav><button class="outline top-folder" id="folder"><svg><use href="#i-folder"/></svg>录制文件夹</button></header>
+<main>
+<div id="deskView">
+<div class="heading"><h1>直播录制台<span class="title-dot">.</span></h1><span class="status" id="status">待录制</span></div>
+<div class="layout">
+<div class="column">
+<section class="panel source"><h2><svg><use href="#i-source"/></svg>直播来源</h2>
+<div class="platforms"><button data-platform="dy" class="platform selected" aria-pressed="true"><span class="picon dy">♪</span>抖音直播<span class="selection"></span></button><button data-platform="ks" class="platform" aria-pressed="false"><span class="picon ks">∞</span>快手直播<span class="selection"></span></button></div>
+<label for="url">直播间链接</label><form id="openForm"><input id="url" autocomplete="off" placeholder="粘贴链接或分享文字"><button class="open-btn" id="openRoom">打开直播间 <svg><use href="#i-external"/></svg></button></form>
+<p id="sourceHint" class="hint">留空可从平台首页进入直播间。</p>
+<button id="focusRoom" class="text-btn" hidden>返回直播间 ↗</button></section>
+<section class="panel monitor"><div class="panel-head"><h2><svg><use href="#i-monitor"/></svg>录制监看</h2><span class="subtle" id="monitorState">等待信号</span></div>
+<div class="screen"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="screen-id" id="screenID">抖音</div><video id="preview" muted playsinline autoplay hidden></video><div id="emptyScreen"><div class="viewfinder"><i></i></div><b id="emptyTitle">等待直播间</b><span id="emptyText">打开直播间并播放，再开始录制</span></div></div>
+<div class="transport"><div><div class="meta-label">录像时间</div><output id="timer">00:00:00</output></div><button class="record" id="record" disabled><span class="rec-mark"></span><span id="recordLabel">开始录制</span></button></div>
+</section></div>
+<div class="column">
+<section class="panel"><div class="panel-head"><h2><svg><use href="#i-chart"/></svg>直播数据</h2><span class="subtle">每 5 秒采样</span></div>
+<div id="metrics"></div><p class="hint metrics-note">页面未显示的指标会留空。可点选页面上的数字进行校准。</p>
+<details id="dataDetails"><summary>接入主播数据页</summary><p class="hint">需要后台指标时，连接同一场直播的数据页。录制画面仍来自直播间。</p>
+<form id="dataForm"><input id="dataUrl" aria-label="主播数据页链接" placeholder="粘贴同场主播后台的数据页链接"><button class="outline" id="connectData">连接</button></form>
+<div id="dataActions" hidden><button class="text-btn" id="showData">打开数据页 ↗</button><button class="text-btn" id="dropData">断开</button></div></details></section>
+<section class="panel chat-panel"><div class="panel-head"><h2><svg><use href="#i-chat"/></svg>实时弹幕</h2><button class="icon-btn pick-chat" title="在直播间点选一条弹幕" aria-label="点选弹幕" id="pickChat"><svg><use href="#i-target"/></svg></button></div><div id="chat" aria-label="最新弹幕"></div><div class="chat-foot"><span id="chatState">等待直播间</span><span id="savedCount">已录 0 条</span></div></section>
+</div></div>
+<div id="message" role="status" hidden></div>
+</div>
+<div id="historyView" hidden><div class="heading"><h1>录制记录<span class="title-dot">.</span></h1></div><div class="panel history" id="historyList"></div></div>
+<footer><span class="footer-mark"></span><span>保存位置</span><button id="outputPath" class="text-btn"></button></footer>
+</main>
+</body></html>
